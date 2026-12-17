@@ -1,0 +1,9 @@
+[Plymouth Theme]
+Name=p3p-femc-gekkoukan
+Description=Persona 3 Portable FeMC — Gekkoukan Private High School Animated Boot Splash
+Comment=Custom Kotone Shiomi Dark Hour boot theme
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/p3p-femc-gekkoukan
+ScriptFile=/usr/share/plymouth/themes/p3p-femc-gekkoukan/p3p-femc-gekkoukan.script

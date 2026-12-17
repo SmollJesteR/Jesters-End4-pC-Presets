@@ -1,0 +1,810 @@
+{
+  "appearance": {
+    "extraBackgroundTint": true,
+    "fakeScreenRounding": 0,
+    "icons": {
+      "darkVariant": "",
+      "dynamicColor": true,
+      "followScheme": true,
+      "keepGenerated": 6,
+      "lightVariant": "",
+      "preventBreezeOverride": true,
+      "theme": "Tela"
+    },
+    "palette": {
+      "accentColor": "",
+      "namedScheme": "p3p-femc",
+      "namedSchemePrimary": "kotone",
+      "namedSchemeSecondary": "blush",
+      "type": "scheme-content"
+    },
+    "transparency": {
+      "automatic": false,
+      "backgroundTransparency": 0.08,
+      "contentTransparency": 0.16,
+      "enable": true
+    },
+    "uiBackground": "themed",
+    "wallpaperTheming": {
+      "enableAppsAndShell": true,
+      "enableQtApps": true,
+      "enableTerminal": true,
+      "lockKonsoleColors": true,
+      "terminalGenerationProps": {
+        "forceDarkMode": true,
+        "harmonizeThreshold": 100,
+        "harmony": 0.65,
+        "termFgBoost": 0.4
+      }
+    }
+  },
+  "apps": {
+    "bluetooth": "kcmshell6 kcm_bluetooth",
+    "changePassword": "kitty -1 --hold=yes fish -i -c 'passwd'",
+    "manageUser": "kcmshell6 kcm_users",
+    "network": "kcmshell6 kcm_networkmanagement",
+    "networkEthernet": "kcmshell6 kcm_networkmanagement",
+    "taskManager": "plasma-systemmonitor --page-name Processes",
+    "terminal": "kitty -1",
+    "update": "kitty -1 --hold=yes fish -i -c 'pkexec pacman -Syu'",
+    "volumeMixer": "~/.config/hypr/hyprland/scripts/launch_first_available.sh \"pavucontrol-qt\" \"pavucontrol\""
+  },
+  "background": {
+    "blurRadius": 28,
+    "centeredWallpaper": false,
+    "centeredWallpaperColor": "primaryContainer",
+    "centeredWallpaperImage": "",
+    "centeredWallpaperOnlyWhenLocked": true,
+    "centeredWallpaperShape": "Cookie9Sided",
+    "centeredWallpaperSize": 400,
+    "collage": {
+      "enable": false,
+      "gap": 30,
+      "margin": 30,
+      "nextId": 2,
+      "primaryId": 1,
+      "radius": 30,
+      "tree": "{\"t\":\"leaf\",\"id\":1,\"img\":\"\"}"
+    },
+    "enableWallpaperPreview": false,
+    "hideWhenFullscreen": true,
+    "liveWallpaper": {
+      "pauseBelowPercent": 15,
+      "pauseOnBattery": false
+    },
+    "lockWall": "$HOME/Pictures/Wallpapers/kotone_p3p/kotone-p3p-lockscreen.png",
+    "parallax": {
+      "autoVertical": false,
+      "enableSidebar": false,
+      "enableWorkspace": false,
+      "vertical": false,
+      "widgetsFactor": 1.15,
+      "workspaceZoom": 1.05
+    },
+    "screenList": [],
+    "showBlur": false,
+    "showGrid": true,
+    "showSnapLines": true,
+    "splitRatio": "25",
+    "splitSide": "right",
+    "thumbnailPath": "$HOME/.config/hypr/custom/scripts/mpvpaper_thumbnails/kotone-shiomi-persona-3.1920x1080.mp4.jpg",
+    "wallpaperAnimation": "random",
+    "wallpaperPath": "$HOME/Pictures/Wallpapers/kotone-shiomi-persona-3.1920x1080.mp4",
+    "widgets": {
+      "blurRadius": 2,
+      "blurWidgets": true,
+      "calendar": {
+        "enable": true,
+        "placementStrategy": "free",
+        "sizeMode": "2x2",
+        "x": 40,
+        "y": 208,
+        "z": 560
+      },
+      "clock": {
+        "color": "",
+        "cookie": {
+          "aiStyling": false,
+          "constantlyRotate": true,
+          "dateInClock": true,
+          "dateStyle": "bubble",
+          "dialNumberStyle": "numbers",
+          "hourHandStyle": "hollow",
+          "hourMarks": false,
+          "minuteHandStyle": "bold",
+          "secondHandStyle": "dot",
+          "sides": 14,
+          "timeIndicators": false,
+          "useSineCookie": true
+        },
+        "daily": {
+          "variant": "badge"
+        },
+        "digital": {
+          "adaptiveAlignment": true,
+          "animateChange": true,
+          "font": {
+            "family": "Google Sans Flex",
+            "roundness": 26.854641609549972,
+            "size": 82.69469080701337,
+            "weight": 355.68141044375426,
+            "width": 94.56357898140264
+          },
+          "showDate": true,
+          "vertical": true
+        },
+        "enable": true,
+        "pixel": {
+          "orientation": "vertical"
+        },
+        "placementStrategy": "free",
+        "quote": {
+          "enable": true,
+          "followClock": true,
+          "text": ""
+        },
+        "showOnlyWhenLocked": false,
+        "style": "pixel",
+        "styleLocked": "pixel",
+        "x": 328,
+        "y": 208,
+        "z": 614
+      },
+      "customImage": {
+        "enable": true,
+        "path": "$HOME/Pictures/Wallpapers/kotone_p3p/crimson_moon.png",
+        "placementStrategy": "free",
+        "shape": "PixelCircle",
+        "size": 120,
+        "x": 760,
+        "y": 76,
+        "z": 580
+      },
+      "customText": {
+        "alignment": "left",
+        "color": "",
+        "content": "MEMENTO MORI",
+        "enable": false,
+        "fontFamily": "Space Grotesk",
+        "fontSize": 43,
+        "placementStrategy": "free",
+        "shadow": true,
+        "x": 72,
+        "y": 1008,
+        "z": 590
+      },
+      "glass": {
+        "enable": false,
+        "haze": 3,
+        "pull": 26,
+        "rimWidth": 16,
+        "sheen": 0.55,
+        "split": 0.06,
+        "tint": "transparent",
+        "tintStrength": 0.3,
+        "vividness": 1.3
+      },
+      "imageCard": {
+        "enable": true,
+        "path": "$HOME/Pictures/Wallpapers/kotone_p3p/p3p_tarot_card.png",
+        "placementStrategy": "free",
+        "sizeMode": "1x2",
+        "x": 472,
+        "y": 484,
+        "z": 578
+      },
+      "images": {
+        "enable": false,
+        "placementStrategy": "free",
+        "x": 1596,
+        "y": 732,
+        "z": 547
+      },
+      "media": {
+        "backgroundShape": "Cookie9Sided",
+        "enable": true,
+        "placementStrategy": "free",
+        "showControls": true,
+        "showLyrics": false,
+        "showTitles": true,
+        "sizeMode": "1x3",
+        "x": 40,
+        "y": 484,
+        "z": 576
+      },
+      "menuHidden": [],
+      "notes": {
+        "enable": false,
+        "placementStrategy": "free",
+        "x": 840,
+        "y": 420,
+        "z": 530
+      },
+      "resources": {
+        "enable": true,
+        "placementStrategy": "free",
+        "vertical": false,
+        "x": 40,
+        "y": 856,
+        "z": 575
+      },
+      "shadow": true,
+      "sticker": {
+        "enable": true,
+        "items": [
+          {
+            "path": "$HOME/Pictures/Wallpapers/kotone_p3p/kotone_cutin_wide.png",
+            "rotation": 0,
+            "width": 204,
+            "height": 204,
+            "size": 204,
+            "x": 754,
+            "y": 442,
+            "z": 626
+          },
+          {
+            "path": "$HOME/Pictures/Wallpapers/kotone_p3p/kotone_cutin_anim.webp",
+            "rotation": 0,
+            "width": 852,
+            "height": 204,
+            "size": 852,
+            "x": 40,
+            "y": 636,
+            "z": 628
+          }
+        ],
+        "outlineColor": "#18131A",
+        "outlineWidth": 2,
+        "path": "$HOME/Pictures/Wallpapers/kotone_p3p/kotone_candid_polaroids.png",
+        "placementStrategy": "free",
+        "rotation": 0,
+        "size": 296,
+        "x": 1598,
+        "y": 72,
+        "z": 630
+      },
+      "timers": {
+        "enable": true,
+        "placementStrategy": "free",
+        "vertical": false,
+        "x": 472,
+        "y": 856,
+        "z": 573
+      },
+      "todo": {
+        "enable": false,
+        "placementStrategy": "free",
+        "x": 168,
+        "y": 768,
+        "z": 532
+      },
+      "userCard": {
+        "enable": true,
+        "placementStrategy": "free",
+        "sizeMode": "2x2",
+        "x": 616,
+        "y": 208,
+        "z": 624
+      },
+      "visualizer": {
+        "colorSource": "theme",
+        "enable": true,
+        "height": 219,
+        "placementStrategy": "free",
+        "ringSize": 364,
+        "sensitivity": 0.94,
+        "style": "dots",
+        "x": 0,
+        "y": 819,
+        "z": -1000
+      },
+      "weather": {
+        "enable": true,
+        "expanded": false,
+        "placementStrategy": "free",
+        "sizeMode": "1x3",
+        "x": 40,
+        "y": 76,
+        "z": 625
+      },
+      "worldClock": {
+        "clockCount": 2,
+        "enable": true,
+        "placementStrategy": "free",
+        "sizeMode": "4x1",
+        "timezones": [
+          "Asia/Jakarta",
+          "Asia/Tokyo"
+        ],
+        "vertical": false,
+        "x": 472,
+        "y": 76,
+        "z": 581
+      }
+    },
+    "widgetsLocked": false
+  },
+  "bar": {
+    "aiUsage": {
+      "claudeEnabled": true,
+      "codexEnabled": true,
+      "tokenLimit": 1000000,
+      "updateInterval": 60
+    },
+    "autoHide": {
+      "enable": false,
+      "hoverRegionWidth": 2,
+      "pushWindows": false,
+      "showWhenPressingSuper": {
+        "delay": 140,
+        "enable": true
+      }
+    },
+    "battery": {
+      "showCharging": true,
+      "showPercentage": true,
+      "style": "bar"
+    },
+    "borderless": "transparent",
+    "bottom": false,
+    "centerOnlyReserveFrame": false,
+    "cornerStyle": 4,
+    "divider": {
+      "spacing": 20,
+      "style": "rect"
+    },
+    "dynamicIsland": {
+      "leftWidget": "updatesCount",
+      "rightWidget": "sysTray",
+      "showMediaControls": true,
+      "visualizerStyle": "wave"
+    },
+    "floatStyleShadow": true,
+    "followFrameColor": true,
+    "frameColor": "layer0",
+    "frameThickness": 8,
+    "groupColor": "tertiaryContainer",
+    "indicators": {
+      "notifications": {
+        "showUnreadCount": true
+      }
+    },
+    "layouts": {
+      "leftLayout": [
+        "powerButton",
+        "media",
+        "updatesCount"
+      ],
+      "middleLayout": [
+        "workspaces",
+        "visualizer",
+        "divisor",
+        "activeWindow"
+      ],
+      "rightLayout": [
+        "sysTray",
+        "clockWidget",
+        "networkSpeed",
+        "batteryIndicator"
+      ]
+    },
+    "media": {
+      "alwaysVisible": false,
+      "maxWidth": 260,
+      "minWidth": 100,
+      "onlyTitle": false,
+      "preferredPlayer": "",
+      "showLyrics": false
+    },
+    "resources": {
+      "alwaysShowCpu": true,
+      "alwaysShowCpuTemp": true,
+      "alwaysShowDisk": false,
+      "alwaysShowRam": true,
+      "alwaysShowSwap": false,
+      "cpuWarningThreshold": 90,
+      "memoryWarningThreshold": 95,
+      "showValue": false,
+      "style": "filled",
+      "swapWarningThreshold": 85
+    },
+    "screenList": [],
+    "showBackground": true,
+    "showFrame": true,
+    "tooltips": {
+      "clickToShow": false,
+      "enable": true,
+      "style": "default"
+    },
+    "topLeftIcon": "spark",
+    "utilButtons": {
+      "isRecording": false,
+      "showColorPicker": true,
+      "showDarkModeToggle": true,
+      "showKeyboardToggle": false,
+      "showMicToggle": false,
+      "showPerformanceProfileToggle": true,
+      "showScreenRecord": false,
+      "showScreenSnip": true,
+      "showWallpaperToggle": true
+    },
+    "verbose": true,
+    "vertical": false,
+    "widgetStyles": [],
+    "workspaces": {
+      "alwaysShowNumbers": false,
+      "indicatorStyle": "icon",
+      "monochromeIcons": true,
+      "numberMap": [],
+      "showAppIcons": true,
+      "showNumberDelay": 300,
+      "shown": 5,
+      "style": "default",
+      "useNerdFont": false
+    }
+  },
+  "calendar": {
+    "locale": "en-GB"
+  },
+  "conflictKiller": {
+    "autoKillNotificationDaemons": false,
+    "autoKillTrays": true
+  },
+  "crosshair": {
+    "code": "0;P;d;1;0l;10;0o;2;1b;0"
+  },
+  "custom": {
+    "colorizeIcon": true,
+    "distroIcon": "spark-symbolic",
+    "iconColor": "onLayer0",
+    "iconsPath": ""
+  },
+  "dock": {
+    "backgroundColor": "layer0",
+    "borderColor": "layer0Border",
+    "borderWidth": 1,
+    "enable": true,
+    "followFrameColor": false,
+    "height": 58,
+    "hoverRegionHeight": 3,
+    "hoverToReveal": true,
+    "iconSize": 34,
+    "iconSpacing": 4,
+    "ignoredAppRegexes": [],
+    "magnification": 1.2,
+    "magnify": true,
+    "monochromeIcons": true,
+    "pinnedOnStartup": false,
+    "position": "bottom",
+    "radius": 24,
+    "scrollToCycleWindows": false,
+    "showAppsButton": true,
+    "showBackground": true,
+    "showBorder": true,
+    "showMedia": false,
+    "showPinButton": true,
+    "showPreviews": true,
+    "showTooltips": true,
+    "style": "float"
+  },
+  "hacks": {
+    "arbitraryRaceConditionDelay": 20
+  },
+  "hyprland": {
+    "animations": {
+      "animation": "niri",
+      "enable": true
+    },
+    "decoration": {
+      "activeOpacity": 1,
+      "blur": {
+        "enabled": true,
+        "passes": 3,
+        "size": 4
+      },
+      "inactiveOpacity": 0.92,
+      "rounding": 20,
+      "shadow": {
+        "enabled": true,
+        "range": 12
+      }
+    },
+    "general": {
+      "borderColor": {
+        "activeOpacity": 0.85,
+        "activeRole": "primary",
+        "enable": true,
+        "inactiveOpacity": 0.25,
+        "inactiveRole": "layer0Border"
+      },
+      "borderSize": 2,
+      "gapsIn": 4,
+      "gapsOut": 10
+    },
+    "idle": {
+      "lock": 300,
+      "screenOff": 600,
+      "suspend": 10800
+    },
+    "misc": {
+      "focusOnActivate": false
+    }
+  },
+  "interactions": {
+    "deadPixelWorkaround": {
+      "enable": false
+    },
+    "scrolling": {
+      "bounceDamping": 0.3,
+      "fasterTouchpadScroll": false,
+      "flingFriction": 0.002,
+      "flingStopThreshold": 0.01,
+      "mouseScrollDeltaThreshold": 120,
+      "mouseScrollFactor": 120,
+      "touchpadScrollFactor": 450,
+      "touchpadSensitivity": 3.5,
+      "wheelDurationMax": 400,
+      "wheelDurationMin": 200,
+      "wheelScrollAmount": 100
+    }
+  },
+  "launcher": {},
+  "light": {
+    "antiFlashbang": {
+      "enable": false
+    },
+    "night": {
+      "automatic": false,
+      "colorTemperature": 5000,
+      "from": "19:00",
+      "to": "06:30"
+    }
+  },
+  "lock": {
+    "blur": {
+      "enable": false,
+      "extraZoom": 1.05,
+      "radius": 80,
+      "size": 90
+    },
+    "centerClock": true,
+    "launchOnStartup": false,
+    "materialShapeChars": true,
+    "security": {
+      "requirePasswordToPower": false,
+      "unlockKeyring": false
+    },
+    "showLockedText": false,
+    "showMedia": true,
+    "showToolbars": true,
+    "showWidgets": false,
+    "useHyprlock": false
+  },
+  "media": {
+    "filterDuplicatePlayers": true
+  },
+  "notifications": {
+    "position": "top_center",
+    "timeout": 6000
+  },
+  "osd": {
+    "timeout": 1000
+  },
+  "osk": {
+    "layout": "qwerty_full",
+    "pinnedOnStartup": false
+  },
+  "overlay": {
+    "clickthroughOpacity": 0.8,
+    "darkenScreen": true,
+    "floatingImage": {
+      "imageSource": "https://media.tenor.com/mZgflfJHsxgAAAAi/march-rave.gif",
+      "scale": 0.5
+    },
+    "openingZoomAnimation": true
+  },
+  "overview": {
+    "centerIcons": true,
+    "columns": 5,
+    "enable": true,
+    "orderBottomUp": false,
+    "orderRightLeft": false,
+    "rows": 2,
+    "scale": 0.18,
+    "style": "default"
+  },
+  "panelFamily": "ii",
+  "policies": {
+    "ai": 0,
+    "weeb": 0
+  },
+  "profile": {
+    "avatarPath": "$HOME/Pictures/Wallpapers/kotone_p3p",
+    "avatarPicture": "$HOME/Pictures/Wallpapers/kotone_p3p/kotone_avatar.png",
+    "descriptionText": "::uptime::",
+    "displayName": "Kotone"
+  },
+  "regionSelector": {
+    "annotation": {
+      "useSatty": false
+    },
+    "circle": {
+      "padding": 10,
+      "strokeWidth": 6
+    },
+    "rect": {
+      "showAimLines": true
+    },
+    "targetRegions": {
+      "content": true,
+      "contentRegionOpacity": 0.8,
+      "layers": false,
+      "opacity": 0.3,
+      "selectionPadding": 5,
+      "showLabel": false,
+      "windows": true
+    }
+  },
+  "resources": {
+    "historyLength": 60,
+    "updateInterval": 3000
+  },
+  "settings": {
+    "animationSpeed": 1,
+    "borderColor": "layer0Border",
+    "borderSize": 1,
+    "collapsedSections": [],
+    "style": "default"
+  },
+  "sidebar": {
+    "ai": {
+      "textFadeIn": false
+    },
+    "banner": true,
+    "bannerFocusX": 0.65,
+    "bannerFocusY": 0.4,
+    "bannerImage": "$HOME/Pictures/Wallpapers/kotone_p3p/kotone_banner.png",
+    "bottomGroup": false,
+    "cornerOpen": {
+      "bottom": false,
+      "bottomLeftAction": "sidebarLeftOpen",
+      "bottomRightAction": "sidebarRightOpen",
+      "clickless": true,
+      "clicklessCornerEnd": true,
+      "clicklessCornerVerticalOffset": 1,
+      "cornerRegionHeight": 5,
+      "cornerRegionWidth": 250,
+      "enable": true,
+      "valueScroll": true,
+      "visualize": false
+    },
+    "football": {
+      "alerts": false,
+      "alertsScope": "parlay",
+      "cornerSound": false,
+      "cornerSoundPath": "",
+      "enable": false,
+      "goalSound": false,
+      "goalSoundPath": "",
+      "legs": 4,
+      "markets": [
+        "result",
+        "goals",
+        "corners"
+      ],
+      "notify": true,
+      "soundVolume": 100
+    },
+    "keepRightSidebarLoaded": true,
+    "leftLastPage": "home",
+    "leftRememberPage": true,
+    "media": {
+      "artColors": true,
+      "artShape": "Cookie12Sided",
+      "blurredBackground": true,
+      "enable": true,
+      "shapeArt": true,
+      "showLyrics": true
+    },
+    "mediaPlayer": false,
+    "quickSliders": {
+      "enable": true,
+      "showBrightness": true,
+      "showMic": false,
+      "showVolume": true
+    },
+    "quickToggles": {
+      "android": {
+        "columns": 5,
+        "toggles": [
+          {
+            "size": 2,
+            "type": "network"
+          },
+          {
+            "size": 2,
+            "type": "bluetooth"
+          },
+          {
+            "size": 1,
+            "type": "idleInhibitor"
+          },
+          {
+            "size": 1,
+            "type": "gameMode"
+          },
+          {
+            "size": 1,
+            "type": "mic"
+          },
+          {
+            "size": 1,
+            "type": "audio"
+          },
+          {
+            "size": 1,
+            "type": "notifications"
+          },
+          {
+            "size": 1,
+            "type": "screenSnip"
+          },
+          {
+            "size": 1,
+            "type": "powerProfile"
+          },
+          {
+            "size": 2,
+            "type": "cloudflareWarp"
+          },
+          {
+            "size": 2,
+            "type": "easyEffects"
+          }
+        ]
+      },
+      "style": "android"
+    },
+    "sectionOrder": [
+      "banner",
+      "quickToggles",
+      "sliders",
+      "media",
+      "notifications",
+      "bottom"
+    ],
+    "translator": {
+      "delay": 300,
+      "enable": false
+    }
+  },
+  "tray": {
+    "filterPassive": true,
+    "invertPinnedItems": true,
+    "monochromeIcons": false,
+    "showItemId": false
+  },
+  "wallpaperSelector": {
+    "changeInterval": 0,
+    "closeAfterSelection": true,
+    "columns": 4,
+    "liveWallpapersPath": "",
+    "showBlurBackground": true,
+    "showHomePath": false,
+    "showSearchbar": true,
+    "sortMode": "time",
+    "useSystemFileDialog": false,
+    "wallhavenCategories": "111",
+    "wallhavenColors": "",
+    "wallhavenOrder": "desc",
+    "wallhavenPurity": "100",
+    "wallhavenQuery": "",
+    "wallhavenRatios": "",
+    "wallhavenSorting": "relevance",
+    "wallhavenTopRange": "1y"
+  },
+  "windows": {
+    "centerTitle": true,
+    "showTitlebar": true
+  }
+}

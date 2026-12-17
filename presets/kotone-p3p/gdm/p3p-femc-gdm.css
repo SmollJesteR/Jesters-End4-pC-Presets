@@ -1,0 +1,241 @@
+/* ============================================================================
+ * Persona 3 Portable (FeMC / Kotone Shiomi) — Custom GDM Login Theme
+ * Palette synced with p3p-femc desktop scheme:
+ *   Obsidian Surface : #18131A / #241C26
+ *   Crimson Container: #5D2940
+ *   Kotone Pink      : #FF5C98
+ *   Sakura Blush     : #FFB8D2
+ *   S.E.E.S. Gold    : #FFD166
+ *   Porcelain White  : #FFF6F9
+ * ============================================================================ */
+
+/* Fullscreen Dark Hour Crimson Moon background (embedded in gresource) */
+#lockDialogGroup {
+  background-color: #18131A !important;
+  background-image: url("resource:///org/gnome/shell/theme/p3p-femc-bg.jpg") !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+
+/* Sleek translucent obsidian top bar on GDM */
+#panel,
+#panel.login-screen,
+#panel.unlock-screen {
+  background-color: rgba(24, 19, 26, 0.76) !important;
+  border-bottom: 1px solid rgba(255, 92, 152, 0.35) !important;
+  color: #FFF6F9 !important;
+}
+
+#panel .panel-button {
+  color: #FFF6F9 !important;
+  border-radius: 999px;
+}
+
+#panel .panel-button:hover,
+#panel .panel-button:active,
+#panel .panel-button:checked,
+#panel .panel-button:focus {
+  background-color: rgba(93, 41, 64, 0.85) !important;
+  color: #FFF6F9 !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 92, 152, 0.7) !important;
+}
+
+/* Login dialog user list cards */
+.login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item {
+  background-color: rgba(24, 19, 26, 0.82) !important;
+  border: 1px solid rgba(255, 184, 210, 0.28) !important;
+  border-radius: 18px !important;
+  color: #FFF6F9 !important;
+  padding: 10px 16px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
+}
+
+.login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:hover,
+.login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:focus,
+.login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:selected {
+  background-color: rgba(93, 41, 64, 0.90) !important;
+  border: 1px solid #FF5C98 !important;
+  box-shadow: inset 0 0 0 2px #FF5C98, 0 10px 28px rgba(232, 37, 116, 0.35) !important;
+  color: #FFF6F9 !important;
+}
+
+.login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:active {
+  background-color: rgba(232, 37, 116, 0.85) !important;
+  color: #FFF6F9 !important;
+}
+
+/* User avatar ring */
+.login-dialog .user-icon.user-avatar,
+.unlock-dialog .user-icon.user-avatar {
+  border: 2px solid #FF5C98 !important;
+  box-shadow: 0 4px 18px rgba(232, 37, 116, 0.45) !important;
+}
+
+.login-dialog .user-widget-label,
+.login-dialog .user-widget.horizontal .user-widget-label,
+.login-dialog .user-widget.vertical .user-widget-label {
+  color: #FFF6F9 !important;
+  font-weight: bold !important;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+}
+
+/* Password prompt input box */
+.login-dialog .login-dialog-prompt-entry,
+.unlock-dialog .login-dialog-prompt-entry {
+  background-color: rgba(24, 19, 26, 0.88) !important;
+  border: 1px solid rgba(255, 184, 210, 0.38) !important;
+  border-radius: 999px !important;
+  color: #FFF6F9 !important;
+  caret-color: #FF5C98 !important;
+  selection-background-color: #FF5C98 !important;
+  selected-color: #18131A !important;
+  padding: 8px 16px !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45) !important;
+}
+
+.login-dialog .login-dialog-prompt-entry:hover,
+.unlock-dialog .login-dialog-prompt-entry:hover {
+  background-color: rgba(36, 28, 38, 0.92) !important;
+  border: 1px solid rgba(255, 92, 152, 0.75) !important;
+}
+
+.login-dialog .login-dialog-prompt-entry:focus,
+.unlock-dialog .login-dialog-prompt-entry:focus {
+  background-color: rgba(24, 19, 26, 0.94) !important;
+  border: 1px solid #FF5C98 !important;
+  box-shadow: inset 0 0 0 2px #FF5C98, 0 0 18px rgba(255, 92, 152, 0.35) !important;
+}
+
+.login-dialog .login-dialog-prompt-entry StLabel.hint-text,
+.unlock-dialog .login-dialog-prompt-entry StLabel.hint-text {
+  color: rgba(255, 184, 210, 0.72) !important;
+}
+
+/* Prompt labels & hints */
+.login-dialog-prompt-label,
+.login-dialog-message,
+.login-dialog-message-hint,
+.login-dialog-banner-view .login-dialog-banner {
+  color: #FFF6F9 !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+}
+
+.login-dialog-message-warning {
+  color: #FFD166 !important;
+}
+
+/* Circular action buttons (cancel, session gear, switch user, a11y) */
+.login-dialog-button.cancel-button,
+.login-dialog-button.switch-user-button,
+.login-dialog-button.login-dialog-session-list-button,
+.login-dialog-button.login-dialog-auth-menu-button,
+.login-dialog-button.a11y-button {
+  background-color: rgba(24, 19, 26, 0.85) !important;
+  border: 1px solid rgba(255, 184, 210, 0.30) !important;
+  color: #FFF6F9 !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.40) !important;
+}
+
+.login-dialog-button.cancel-button:hover,
+.login-dialog-button.switch-user-button:hover,
+.login-dialog-button.login-dialog-session-list-button:hover,
+.login-dialog-button.login-dialog-auth-menu-button:hover,
+.login-dialog-button.a11y-button:hover,
+.login-dialog-button.cancel-button:focus,
+.login-dialog-button.switch-user-button:focus,
+.login-dialog-button.login-dialog-session-list-button:focus,
+.login-dialog-button.login-dialog-auth-menu-button:focus,
+.login-dialog-button.a11y-button:focus {
+  background-color: rgba(93, 41, 64, 0.92) !important;
+  border: 1px solid #FF5C98 !important;
+  box-shadow: inset 0 0 0 2px #FF5C98 !important;
+  color: #FFF6F9 !important;
+}
+
+/* Primary action / Next / Login buttons */
+.login-dialog-button.next-button,
+.login-dialog .login-button,
+.login-dialog .web-login-prompt-button {
+  background-color: #FF5C98 !important;
+  color: #18131A !important;
+  border: none !important;
+  font-weight: bold !important;
+  box-shadow: 0 4px 16px rgba(232, 37, 116, 0.45) !important;
+}
+
+.login-dialog-button.next-button:hover,
+.login-dialog-button.next-button:focus,
+.login-dialog .login-button:hover,
+.login-dialog .login-button:focus {
+  background-color: #FFB8D2 !important;
+  color: #18131A !important;
+  box-shadow: 0 0 0 2px #FFF6F9 !important;
+}
+
+/* "Not listed?" button */
+.login-dialog-not-listed-button {
+  background-color: rgba(24, 19, 26, 0.70) !important;
+  border: 1px solid rgba(255, 184, 210, 0.25) !important;
+  border-radius: 999px !important;
+  color: #FFB8D2 !important;
+  padding: 4px 14px !important;
+}
+
+.login-dialog-not-listed-button:hover,
+.login-dialog-not-listed-button:focus {
+  background-color: rgba(93, 41, 64, 0.88) !important;
+  border: 1px solid #FF5C98 !important;
+  color: #FFF6F9 !important;
+  box-shadow: inset 0 0 0 1px #FF5C98 !important;
+}
+
+/* Popup menus on GDM (Session picker, Power menu, Calendar, Quick Settings) */
+.popup-menu-content,
+.candidate-popup-content {
+  background-color: rgba(24, 19, 26, 0.95) !important;
+  border: 1px solid rgba(255, 92, 152, 0.40) !important;
+  border-radius: 16px !important;
+  color: #FFF6F9 !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65) !important;
+}
+
+.popup-menu-item {
+  color: #FFF6F9 !important;
+  border-radius: 10px !important;
+}
+
+.popup-menu-item:hover,
+.popup-menu-item:focus,
+.popup-menu-item:active,
+.popup-menu-item.selected {
+  background-color: rgba(93, 41, 64, 0.92) !important;
+  color: #FFF6F9 !important;
+}
+
+.popup-separator-menu-item .popup-separator-menu-item-separator {
+  background-color: rgba(255, 184, 210, 0.20) !important;
+}
+
+/* Quick Settings toggles inside GDM top-right menu */
+.quick-toggle {
+  background-color: rgba(36, 28, 38, 0.92) !important;
+  color: #FFF6F9 !important;
+}
+
+.quick-toggle:checked {
+  background-color: #FF5C98 !important;
+  color: #18131A !important;
+}
+
+/* Calendar today pill in GDM top-center popover */
+.calendar .calendar-day.calendar-today {
+  background-color: #FF5C98 !important;
+  color: #18131A !important;
+  font-weight: bold !important;
+}
+
+/* Bottom Gekkoukan logo container */
+.login-dialog-logo-bin {
+  margin: 1.8em 0 !important;
+}

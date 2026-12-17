@@ -1,0 +1,61 @@
+diff --git a/modules/ii/background/WidgetsLoader.qml b/modules/ii/background/WidgetsLoader.qml
+index 7babb8b..0c90bec 100644
+--- a/modules/ii/background/WidgetsLoader.qml
++++ b/modules/ii/background/WidgetsLoader.qml
+@@ -269,6 +269,56 @@ Item {
+             wallpaperItem: root.wallpaperItem
+         }
+     }
++    // Extra sticker items defined in Config.options.background.widgets.sticker.items
++    Repeater {
++        model: Config.options.background.widgets.sticker.enable
++            ? (Config.options.background.widgets.sticker.items ?? [])
++            : []
++
++        delegate: Item {
++            id: extraSticker
++            required property var modelData
++            required property int index
++
++            readonly property string imgPath: modelData?.path ?? ""
++            readonly property bool isAnimated: imgPath.toLowerCase().endsWith(".webp") || imgPath.toLowerCase().endsWith(".gif")
++            readonly property real stickerW: modelData?.width ?? modelData?.size ?? 200
++            readonly property real stickerH: modelData?.height ?? modelData?.size ?? 200
++            readonly property real stickerRot: modelData?.rotation ?? 0
++
++            visible: root.onThisScreen && imgPath !== "" && !GlobalStates.screenLocked
++            x: modelData?.x ?? 100
++            y: modelData?.y ?? 100
++            z: modelData?.z ?? 620
++            width: stickerW
++            height: stickerH
++            rotation: stickerRot
++
++            AnimatedImage {
++                anchors.fill: parent
++                visible: extraSticker.isAnimated
++                source: extraSticker.isAnimated ? ("file://" + extraSticker.imgPath) : ""
++                playing: extraSticker.visible && extraSticker.isAnimated
++                fillMode: Image.PreserveAspectFit
++                asynchronous: true
++                cache: false
++                smooth: true
++                mipmap: true
++            }
++
++            StyledImage {
++                anchors.fill: parent
++                visible: !extraSticker.isAnimated
++                source: !extraSticker.isAnimated ? extraSticker.imgPath : ""
++                fillMode: Image.PreserveAspectFit
++                cache: false
++                antialiasing: true
++                sourceSize.width: parent.width * 2
++                sourceSize.height: parent.height * 2
++            }
++        }
++    }
++
+     Component {
+         id: customTextComp
+         CustomTextWidget {
