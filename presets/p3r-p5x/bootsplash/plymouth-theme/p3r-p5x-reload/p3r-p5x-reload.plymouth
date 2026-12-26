@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Persona 3 Reload x P5X (Dark Hour)
+Description=Persona 3 Reload Blue x Persona 5: The Phantom X animated Dark Hour boot splash
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/p3r-p5x-reload
+ScriptFile=/usr/share/plymouth/themes/p3r-p5x-reload/p3r-p5x-reload.script

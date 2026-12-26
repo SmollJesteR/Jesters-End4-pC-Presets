@@ -1,0 +1,101 @@
+diff --git a/scripts/hyprland/hyprconfigurator.py b/scripts/hyprland/hyprconfigurator.py
+index 155982c..c6067de 100755
+--- a/scripts/hyprland/hyprconfigurator.py
++++ b/scripts/hyprland/hyprconfigurator.py
+@@ -88,6 +88,38 @@ hl.animation({ leaf = "layersOut",           enabled = true, speed = 4, bezier =
+ hl.animation({ leaf = "workspaces",          enabled = true, speed = 6, bezier = "niri_decel",  style = "slidevert" })
+ hl.animation({ leaf = "specialWorkspaceIn",  enabled = true, speed = 4, bezier = "niri_wobble", style = "slidevert" })
+ hl.animation({ leaf = "specialWorkspaceOut", enabled = true, speed = 4, bezier = "niri_accel",  style = "slidevert" })
++""",
++    "p3r": """\
++hl.curve("p3r_fluid", { type = "bezier", points = { {0.16, 1.0},  {0.30, 1.0}  } })
++hl.curve("p3r_shard", { type = "bezier", points = { {0.05, 0.88}, {0.12, 1.02} } })
++hl.curve("p3r_sink",  { type = "bezier", points = { {0.42, 0.0},  {0.78, 0.20} } })
++hl.animation({ leaf = "windowsIn",           enabled = true, speed = 4.5, bezier = "p3r_shard", style = "popin 82%"    })
++hl.animation({ leaf = "windowsOut",          enabled = true, speed = 3.2, bezier = "p3r_sink",  style = "popin 88%"    })
++hl.animation({ leaf = "windowsMove",         enabled = true, speed = 4.2, bezier = "p3r_fluid", style = "slide"        })
++hl.animation({ leaf = "fadeIn",              enabled = true, speed = 4.5, bezier = "p3r_fluid"                           })
++hl.animation({ leaf = "fadeOut",             enabled = true, speed = 3.2, bezier = "p3r_sink"                            })
++hl.animation({ leaf = "border",              enabled = true, speed = 8,   bezier = "p3r_fluid"                           })
++hl.animation({ leaf = "layersIn",            enabled = true, speed = 3.8, bezier = "p3r_fluid", style = "fade"         })
++hl.animation({ leaf = "layersOut",           enabled = true, speed = 2.8, bezier = "p3r_sink",  style = "fade"         })
++hl.animation({ leaf = "workspaces",          enabled = true, speed = 5.5, bezier = "p3r_fluid", style = "slidefade 18%"})
++hl.animation({ leaf = "specialWorkspaceIn",  enabled = true, speed = 3.6, bezier = "p3r_shard", style = "fade"         })
++hl.animation({ leaf = "specialWorkspaceOut", enabled = true, speed = 2.8, bezier = "p3r_sink",  style = "fade"         })
++""",
++    "p4g": """\
++hl.curve("p4g_tvsnap", { type = "bezier", points = { {0.12, 1.18}, {0.28, 1.0}  } })
++hl.curve("p4g_bounce", { type = "bezier", points = { {0.08, 1.10}, {0.22, 1.0}  } })
++hl.curve("p4g_off",    { type = "bezier", points = { {0.55, 0.0},  {0.85, 0.12} } })
++hl.animation({ leaf = "windowsIn",           enabled = true, speed = 3.4, bezier = "p4g_tvsnap", style = "popin 68%"   })
++hl.animation({ leaf = "windowsOut",          enabled = true, speed = 2.6, bezier = "p4g_off",    style = "popin 65%"   })
++hl.animation({ leaf = "windowsMove",         enabled = true, speed = 3.6, bezier = "p4g_bounce", style = "slide"       })
++hl.animation({ leaf = "fadeIn",              enabled = true, speed = 3.0, bezier = "p4g_bounce"                          })
++hl.animation({ leaf = "fadeOut",             enabled = true, speed = 2.4, bezier = "p4g_off"                             })
++hl.animation({ leaf = "border",              enabled = true, speed = 6,   bezier = "p4g_tvsnap"                          })
++hl.animation({ leaf = "layersIn",            enabled = true, speed = 3.2, bezier = "p4g_tvsnap", style = "popin 92%"   })
++hl.animation({ leaf = "layersOut",           enabled = true, speed = 2.5, bezier = "p4g_off",    style = "popin 92%"   })
++hl.animation({ leaf = "workspaces",          enabled = true, speed = 4.2, bezier = "p4g_bounce", style = "slide"       })
++hl.animation({ leaf = "specialWorkspaceIn",  enabled = true, speed = 3.2, bezier = "p4g_tvsnap", style = "slidevert"   })
++hl.animation({ leaf = "specialWorkspaceOut", enabled = true, speed = 2.6, bezier = "p4g_off",    style = "slidevert"   })
+ """,
+ }
+ 
+diff --git a/scripts/presets.sh b/scripts/presets.sh
+index fd6f358..35b0bd0 100755
+--- a/scripts/presets.sh
++++ b/scripts/presets.sh
+@@ -173,7 +173,37 @@ case "$action" in
+         jq "$BLACKLIST_FILTER" "$preset_file" > "$tmp"
+         jq -s '.[0] * .[1] | del(._presetMeta)' "$CONFIG_FILE" "$tmp" | config_json_replace "$CONFIG_FILE"
+         rm -f "$tmp"
+-        "$SWITCHWALL" --noswitch
++        # Apply per-preset Hyprland animation, decoration/gaps, cursor theme, and color mode
++        HYPR_CFG_PY="$SCRIPT_DIR/hyprland/hyprconfigurator.py"
++        if [ -f "$HYPR_CFG_PY" ]; then
++            anim_preset=$(jq -r '.hyprland.animations.animation // empty' "$CONFIG_FILE")
++            [ -n "$anim_preset" ] && python3 "$HYPR_CFG_PY" --anim-preset "$anim_preset" --anim-file "$HOME/.config/hypr/hyprland/shellOverrides/animations.lua" 2>/dev/null || true
++            h_round=$(jq -r '.hyprland.decoration.rounding // empty' "$CONFIG_FILE")
++            h_blur=$(jq -r '.hyprland.decoration.blur.size // empty' "$CONFIG_FILE")
++            h_shadow=$(jq -r '.hyprland.decoration.shadow.range // empty' "$CONFIG_FILE")
++            h_bsize=$(jq -r '.hyprland.general.borderSize // empty' "$CONFIG_FILE")
++            h_gin=$(jq -r '.hyprland.general.gapsIn // empty' "$CONFIG_FILE")
++            h_gout=$(jq -r '.hyprland.general.gapsOut // empty' "$CONFIG_FILE")
++            h_args=(--file "$HOME/.config/hypr/hyprland/shellOverrides/main.lua")
++            [ -n "$h_round" ]  && h_args+=(--set decoration:rounding "$h_round")
++            [ -n "$h_blur" ]   && h_args+=(--set decoration:blur:size "$h_blur")
++            [ -n "$h_shadow" ] && h_args+=(--set decoration:shadow:range "$h_shadow")
++            [ -n "$h_bsize" ]  && h_args+=(--set general:border_size "$h_bsize")
++            [ -n "$h_gin" ]    && h_args+=(--set general:gaps_in "$h_gin")
++            [ -n "$h_gout" ]   && h_args+=(--set general:gaps_out "$h_gout")
++            [ "${#h_args[@]}" -gt 2 ] && python3 "$HYPR_CFG_PY" "${h_args[@]}" 2>/dev/null || true
++        fi
++        cur_theme=$(jq -r '.appearance.cursorTheme // "Bibata-Modern-Classic"' "$preset_file")
++        cur_size=$(jq -r '.appearance.cursorSize // 24' "$preset_file")
++        command -v hyprctl >/dev/null 2>&1 && hyprctl setcursor "$cur_theme" "$cur_size" >/dev/null 2>&1 || true
++        command -v gsettings >/dev/null 2>&1 && gsettings set org.gnome.desktop.interface cursor-theme "$cur_theme" >/dev/null 2>&1 || true
++        command -v gsettings >/dev/null 2>&1 && gsettings set org.gnome.desktop.interface cursor-size "$cur_size" >/dev/null 2>&1 || true
++        preset_mode=$(jq -r '.appearance.colorMode // empty' "$preset_file")
++        if [ "$preset_mode" = "dark" ] || [ "$preset_mode" = "light" ]; then
++            "$SWITCHWALL" --mode "$preset_mode" --noswitch
++        else
++            "$SWITCHWALL" --noswitch
++        fi
+         ;;
+     --install)
+         preset_file="$PRESETS_DIR/${name}.json"
+diff --git a/services/SettingsQuickControls.qml b/services/SettingsQuickControls.qml
+index 75de99a..994af51 100644
+--- a/services/SettingsQuickControls.qml
++++ b/services/SettingsQuickControls.qml
+@@ -516,7 +516,9 @@ Singleton {
+             [
+                 { displayName: Translation.tr("Elastic"),   icon: "move_selection_right", value: "fast"   },
+                 { displayName: Translation.tr("Normal"),    icon: "animation",            value: "normal" },
+-                { displayName: Translation.tr("Niri Like"), icon: "mobiledata_arrows",    value: "niri"   }
++                { displayName: Translation.tr("Niri Like"), icon: "mobiledata_arrows",    value: "niri"   },
++                { displayName: Translation.tr("P3R Sea"),   icon: "water_drop",           value: "p3r"    },
++                { displayName: Translation.tr("P4G TV"),    icon: "tv",                   value: "p4g"    }
+             ]
+         )
+     })
